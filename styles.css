@@ -165,9 +165,9 @@ button:hover {
   overflow-y: hidden;
   padding: 20px;
   box-sizing: border-box;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(-50vw + 50%);
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
   gap: 0;
 }
 
