@@ -317,7 +317,7 @@ function renderLetter(row, i) {
 
   const block = document.createElement("div");
 
-  block.innerHTML = addressLines.join("<br>");
+  block.innerHTML = addressLines.map(escapeMergeText).join("<br>");
 
   block.className = "text-block";
   const fontSize = document.getElementById("fontSize").value;
@@ -389,8 +389,8 @@ function renderSkippedTable() {
   <thead><tr><th>Row</th><th>Name</th><th>Reason</th></tr></thead><tbody>`;
 
   skippedEntries.forEach((entry) => {
-    html += `<tr><td>${entry.row}</td><td>${entry.name || "-"}</td><td>${
-      entry.reason
+    html += `<tr><td>${entry.row}</td><td>${escapeMergeText(entry.name || "-")}</td><td>${
+      escapeMergeText(entry.reason)
     }</td></tr>`;
   });
 
@@ -580,7 +580,7 @@ async function exportAllLettersToPDFInChunks(batchSize = 500) {
     textDiv.style.lineHeight = lineHeight;
     textDiv.style.textAlign = textAlign;
     textDiv.style.zIndex = "1";
-    textDiv.innerHTML = addressLines.join("<br>");
+    textDiv.innerHTML = addressLines.map(escapeMergeText).join("<br>");
     container.appendChild(textDiv);
 
     const greeting = document.createElement("div");
@@ -653,3 +653,9 @@ async function startExport() {
 window.addEventListener("DOMContentLoaded", () => {
   presetMinimum();
 });
+
+function escapeMergeText(value) {
+  const span = document.createElement("span");
+  span.textContent = String(value);
+  return span.innerHTML;
+}
